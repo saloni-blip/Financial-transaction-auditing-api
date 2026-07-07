@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuditSpark | Financial Transaction Auditing Console</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/style/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+    <!-- ==================== LOGIN VIEW ==================== -->
+    <div id="login-container" class="page-container active-flex">
+        <div class="login-card glass-panel">
+            <div class="brand-logo">
+                <i class="fa-solid fa-shield-halved brand-icon animate-pulse"></i>
+                <span class="brand-name">Audit<span class="highlight">Spark</span></span>
+            </div>
+            <h2>Auditing Portal Access</h2>
+            <p class="subtitle">Securely log in to monitor transactions and manage real-time Spark heuristics.</p>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="username" placeholder="Enter username..." required>
+                </div>
+                <div class="form-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password..." required>
+                </div>
+                <button type="submit" class="btn-primary btn-block">
+                    <span class="btn-text">Authenticate Portal</span>
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </form>
+            <div id="login-error" class="error-msg hidden">
+                <i class="fa-solid fa-circle-exclamation"></i> Invalid credentials. Please try again.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN DASHBOARD VIEW ==================== -->
+    <div id="dashboard-container" class="page-container hidden">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-shield-halved brand-icon"></i>
+                    <span class="brand-name">Audit<span class="highlight">Spark</span></span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-target="dashboard-content">
+                    <i class="fa-solid fa-chart-line"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="ingest-content">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Ingest Logs
+                </a>
+                <a href="#" class="nav-item" data-target="ledger-content">
+                    <i class="fa-solid fa-list-check"></i> Audit Ledger
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div class="user-info">
+                        <span id="user-display-name" class="username">Admin</span>
+                        <span class="role">Auditor Role</span>
+                    </div>
+                </div>
+                <button id="btn-logout" class="btn-logout" title="Log Out">
+                    <i class="fa-solid fa-power-off"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- HEADER -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1 id="page-title">Real-Time Surveillance</h1>
+                    <p id="page-subtitle" class="subtitle">Continuous anomaly heuristics and transaction auditing stream.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="api-status-badge glass-panel">
+                        <span class="pulse-green"></span>
+                        <span class="status-text">Spark Engine: ACTIVE</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEW SECTION: DASHBOARD HOME -->
+            <section id="dashboard-content" class="view-section active-view">
+                
+                <!-- METRIC GRID -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <div class="metric-icon bg-blue">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Ingested Logs</span>
+                            <h3 id="stat-total-tx">0</h3>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <div class="metric-icon bg-red">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Flagged Anomalies</span>
+                            <h3 id="stat-flagged-tx">0</h3>
+                        </div>
+                    </div>
+                    <div class="metric-card glass-panel">
+                        <div class="metric-icon bg-purple">
+                            <i class="fa-solid fa-gauge-high"></i>
+                        </div>
+                        <div class="metric-data">
+                            <span class="metric-label">Average Risk Index</span>
+                            <h3 id="stat-avg-risk">0.00</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUICK ACTIONS & INFO -->
+                <div class="dashboard-grid">
+                    
+                    <!-- LEFT COLUMN: QUICK INGESTION FORM -->
+                    <div class="grid-panel glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-paper-plane"></i> Quick Ingest</h2>
+                        </div>
+                        <form id="quick-ingest-form">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="tx-id">Transaction ID</label>
+                                    <input type="text" id="tx-id" placeholder="e.g. TXN-9842" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tx-type">Type</label>
+                                    <select id="tx-type" required>
+                                        <option value="TRANSFER">TRANSFER</option>
+                                        <option value="WIRE">WIRE</option>
+                                        <option value="DEPOSIT">DEPOSIT</option>
+                                        <option value="WITHDRAWAL">WITHDRAWAL</option>
+                                        <option value="PAYMENT">PAYMENT</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="tx-sender">Sender Name</label>
+                                    <input type="text" id="tx-sender" placeholder="e.g. Alice" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tx-receiver">Receiver Name</label>
+                                    <input type="text" id="tx-receiver" placeholder="e.g. Bob" required>
+                                </div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="tx-amount">Amount</label>
+                                    <input type="number" step="0.01" id="tx-amount" placeholder="e.g. 5000.00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="tx-currency">Currency</label>
+                                    <input type="text" id="tx-currency" value="USD" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary btn-block">
+                                <span>Inject Log to Stream</span>
+                                <i class="fa-solid fa-network-wired"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- RIGHT COLUMN: SYSTEM METRIC OVERVIEW -->
+                    <div class="grid-panel glass-panel">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-microchip"></i> Analytics Summary</h2>
+                        </div>
+                        <div class="system-status-list">
+                            <div class="status-item">
+                                <div class="item-label">
+                                    <span class="label-name">Database Engine</span>
+                                    <span class="label-desc">Primary SQL Server Connection</span>
+                                </div>
+                                <div class="item-value">
+                                    <span class="status-badge status-active">SQL SERVER</span>
+                                </div>
+                            </div>
+                            <div class="status-item">
+                                <div class="item-label">
+                                    <span class="label-name">Spark Streaming Heuristic</span>
+                                    <span class="label-desc">Anomaly scoring rules active</span>
+                                </div>
+                                <div class="item-value">
+                                    <span class="status-badge status-active">ACTIVE</span>
+                                </div>
+                            </div>
+                            <div class="status-item">
+                                <div class="item-label">
+                                    <span class="label-name">Risk Score Threshold</span>
+                                    <span class="label-desc">Flagged criteria</span>
+                                </div>
+                                <div class="item-value font-bold text-accent">
+                                    <span>&gt; 0.50</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM AREA: RECENT TRANSACTIONS PREVIEW -->
+                <div class="table-panel glass-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-list-check"></i> Latest Stream Audits</h2>
+                        <button id="btn-refresh-dashboard" class="btn-icon" title="Refresh Live Data">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Sender</th>
+                                    <th>Receiver</th>
+                                    <th>Amount</th>
+                                    <th>Risk Index</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-recent-table-body">
+                                <!-- Loaded dynamically via Javascript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- VIEW SECTION: INGEST FORM VIEW -->
+            <section id="ingest-content" class="view-section hidden">
+                <div class="single-panel-layout">
+                    <div class="grid-panel glass-panel maxWidth-800">
+                        <div class="panel-header">
+                            <h2><i class="fa-solid fa-file-invoice-dollar"></i> Ingest New Financial Log</h2>
+                            <p class="subtitle">Submits a log of a financial transfer. Apache Spark will immediately analyze history, assign a Risk Score, and write to the database ledger.</p>
+                        </div>
+                        <form id="ingest-form-full">
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="ingest-tx-id">Transaction ID</label>
+                                    <input type="text" id="ingest-tx-id" placeholder="e.g. TXN-1025" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ingest-tx-type">Transaction Type</label>
+                                    <select id="ingest-tx-type" required>
+                                        <option value="TRANSFER">TRANSFER (Bank Transfer)</option>
+                                        <option value="WIRE">WIRE (Wire Transfer)</option>
+                                        <option value="DEPOSIT">DEPOSIT (Cash Deposit)</option>
+                                        <option value="WITHDRAWAL">WITHDRAWAL (Cash Withdrawal)</option>
+                                        <option value="PAYMENT">PAYMENT (Invoice/Bill Payment)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="ingest-tx-sender">Sender Name</label>
+                                    <input type="text" id="ingest-tx-sender" placeholder="e.g. John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ingest-tx-receiver">Receiver Name</label>
+                                    <input type="text" id="ingest-tx-receiver" placeholder="e.g. Unknown Entity" required>
+                                </div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="ingest-tx-amount">Amount</label>
+                                    <input type="number" step="0.01" id="ingest-tx-amount" placeholder="e.g. 25000.00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ingest-tx-currency">Currency Code</label>
+                                    <input type="text" id="ingest-tx-currency" value="USD" required>
+                                </div>
+                            </div>
+                            <div class="form-actions-right">
+                                <button type="submit" class="btn-primary">
+                                    <span>Ingest & Audit Log</span>
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW SECTION: LEDGER VIEW -->
+            <section id="ledger-content" class="view-section hidden">
+                <div class="table-panel glass-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-list-check"></i> Complete Audit Ledger</h2>
+                        <div class="header-actions">
+                            <input type="text" id="ledger-search" placeholder="Search sender, receiver, ID..." class="search-input">
+                            <button id="btn-refresh-ledger" class="btn-primary">
+                                <i class="fa-solid fa-rotate"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="audit-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Sender</th>
+                                    <th>Receiver</th>
+                                    <th>Amount</th>
+                                    <th>Risk Index</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-table-body">
+                                <!-- Loaded dynamically via Javascript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ==================== AUDIT INSPECTOR MODAL ==================== -->
+    <div id="inspector-modal" class="modal-overlay hidden">
+        <div class="modal-card glass-panel">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Spark Audit Log</h2>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="audit-details-grid">
+                    <div class="detail-group">
+                        <span class="detail-label">Transaction ID</span>
+                        <span id="modal-tx-id" class="detail-value text-accent font-bold">TXN-000</span>
+                    </div>
+                    <div class="detail-group">
+                        <span class="detail-label">Analysis Timestamp</span>
+                        <span id="modal-timestamp" class="detail-value">2026-07-04 10:00:00</span>
+                    </div>
+                    <div class="detail-group">
+                        <span class="detail-label">Audit Engine</span>
+                        <span id="modal-audited-by" class="detail-value">SparkAutomatedSurveillance</span>
+                    </div>
+                    <div class="detail-group">
+                        <span class="detail-label">Auditing Decision</span>
+                        <span id="modal-decision" class="detail-value">PASSED</span>
+                    </div>
+                </div>
+                <div class="anomaly-report-section">
+                    <span class="detail-label">Anomaly Reasoning & Heuristics</span>
+                    <div id="modal-flagged-reason" class="anomaly-report-box">
+                        No anomalies detected for this transaction. Transaction amount is within limits and sender holds a secure transaction frequency index.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+        <span id="toast-text">Action Completed Successfully</span>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
